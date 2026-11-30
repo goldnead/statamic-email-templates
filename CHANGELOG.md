@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.9.3 — 2026-11-30
+
+### Fixed: failures that used to pass silently are logged, and output no longer goes out broken
+
+- Layout chain: a layout view that is configured (entry layout, default layout, branded layout) but does not exist is skipped, and the next one in the chain is used. It is logged as a warning once per view, layout handle and process. Before, the mail left without header, footer and unsubscribe link and nothing said why. The body is still returned raw when no view in the chain exists. This is the one change in output: a mail that went out unframed because its configured view was missing now gets the next layout of the chain.
+- A brand callback that throws is no longer caught and run a second time. The error is passed on to the caller, as the callback's own error.
+- Bard bodies: when the tiptap renderer fails, the fallback to Statamic's augmentor is logged at info level with the template handle. When both renderers fail, the body is sent empty and a warning names the template.
+- Absolute links, merge variables and function tags: a PCRE error keeps the text or HTML as it was written (before, it came out empty) and is logged as an error with the error message.
+- Core mails: when a template mail cannot be sent, the template slug, the recipient account id (never the address), the notification class and the message are logged, and the exception is thrown on as before.
+- Marketing template source: when statamic-marketing is installed and bound but failing, a warning is logged, because the import would otherwise end with "No file-based templates found" and exit 0.
+- Live preview passes the template handle to the renderer, so a tiptap fallback in the preview is logged like the one in a send.
+
+### Upgrading
+
+- No migration, no new config key, Control Panel bundle unchanged.
+
 ## 2.9.2 — 2026-11-16
 
 ### Fixed: the snapshot preview shows only the current brand's snapshots
