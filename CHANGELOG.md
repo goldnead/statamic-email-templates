@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.9.3 — 2026-11-30
+## 2.10.0 — 2026-11-30
+
+Minor because the output changes in one case: a configured layout view that does not exist now falls through to the next layout of the chain instead of sending the mail unframed.
 
 ### Fixed: failures that used to pass silently are logged, and output no longer goes out broken
 
